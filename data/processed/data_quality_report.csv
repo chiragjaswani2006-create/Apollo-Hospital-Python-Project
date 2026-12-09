@@ -1,0 +1,26 @@
+check,rows_affected,action
+Duplicate full rows,0,none found - nothing dropped
+Duplicate appointment_id,0,none found
+Duplicate doctor_id in dimension,0,none found
+Fact doctor_id missing from doctor dim,0,none - join is 100%
+booking_date after appointment_date,0,rule holds
+booking_lead_days != date difference (cap 30),0,rule holds
+Walk-In with lead days > 0,0,rule holds
+weekday / month / year columns disagree with date,0,rule holds
+age_group disagrees with patient_age,0,rule holds
+is_first_visit inconsistent with prior_visits,0,rule holds
+Non-Completed rows with revenue/fee/quality values,0,rule holds
+Completed rows missing quality metrics,0,rule holds
+Completed: insurance + out-of-pocket != actual fee,0,rule holds
+Rows where revenue_realized == patient_out_of_pocket,75000,"NOTE: net revenue == out-of-pocket, i.e. the insurer's share is excluded from revenue"
+Scheduled rows dated in Dec-2024 only,2348,kept; excluded from no-show rate. Dec-2024 is therefore an incomplete month
+Fact specialty differs from doctor dim,0,consistent - kept fact value
+Fact city differs from doctor dim,0,consistent - kept fact value
+Fact state differs from doctor dim,0,consistent - kept fact value
+Fact hospital_name differs from doctor dim,0,consistent - kept fact value
+Fact consultation_fee differs from doctor's standard fee,28804,kept both: `consultation_fee` (rack fee per appointment) and `doctor_list_fee` (doctor dim)
+Insured patient booked with doctor who does not accept insurance,6362,flagged in `flag_insured_but_doctor_no_insurance`
+Rows of patients recorded with more than one gender,5071,flagged in `flag_patient_gender_inconsistent`
+Male patients in Gynaecology,92,kept; very rare (0.1% of Gynaecology) - review at source
+Video Consult with non-teleconsult doctor,0,rule holds
+Wait time above P99 (55 min),526,kept; flagged in `flag_wait_outlier`
